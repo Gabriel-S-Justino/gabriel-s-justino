@@ -1,73 +1,93 @@
 <div align="center">
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/atlas/capa-mobile.png">
-  <source media="(max-width: 600px)" srcset="assets/atlas/capa-mobile.gif">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/atlas/capa.png">
-  <img width="100%" src="assets/atlas/capa.gif" alt="Atlas orbital de Gabriel S. Justino. Tecnologia, ciência e exploração.">
+  <source media="(max-width: 600px)" srcset="assets/mission/capa-mobile.svg">
+  <img src="assets/mission/capa.svg" width="100%" alt="Gabriel Justino — Desenvolvimento de software, inteligência artificial, ciência e pesquisa aplicada.">
 </picture>
 
-**Desenvolvimento de software · Inteligência artificial · Pesquisa aplicada**
+<br/>
 
-<p>
-  <a href="https://www.gabrieljustino.com.br/"><img src="assets/atlas/portfolio.png" width="121" alt="Portfólio"></a>
-  <a href="https://www.linkedin.com/in/gabriel-justino-dev"><img src="assets/atlas/linkedin.png" width="121" alt="LinkedIn"></a>
-  <a href="mailto:gabrieljustino.dev@outlook.com.br"><img src="assets/atlas/email.png" width="121" alt="E-mail"></a>
-</p>
+<a href="https://www.gabrieljustino.com.br/"><img src="assets/atlas/portfolio.png" width="121" alt="Portfólio"></a>
+<a href="https://www.linkedin.com/in/gabriel-justino-dev"><img src="assets/atlas/linkedin.png" width="121" alt="LinkedIn"></a>
+<a href="mailto:gabrieljustino.dev@outlook.com.br"><img src="assets/atlas/email.png" width="121" alt="E-mail"></a>
+
+<br/><br/>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/identidade-mobile.svg">
+  <img src="assets/mission/identidade.svg" width="100%" alt="Sobre mim">
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/terminal-mobile.svg">
+  <img src="assets/mission/terminal.svg" width="100%" alt="Gabriel S. Justino · Estudante de ADS na UniAteneu · Brasil · Ubuntu e Git · Software, IA e astronomia · Computação e bioinformática.">
+</picture>
 
 </div>
 
-## Sobre mim
-
-Sou estudante de **Análise e Desenvolvimento de Sistemas** na UniAteneu. Gosto de entender como as coisas funcionam, questionar processos e explorar maneiras de torná-los melhores.
-
-Minha curiosidade vai além do desenvolvimento de software: tenho interesse por inteligência artificial, engenharia de sistemas, ciência e astronomia. Busco construir conhecimento, experimentar novas possibilidades e participar de iniciativas que tenham um propósito real.
-
-Atualmente, também participo, a convite de um professor, de uma iniciativa de pesquisa sobre sistemas operacionais voltados à bioinformática.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/atlas/crux.png">
-  <img width="100%" src="assets/atlas/crux.gif" alt="Carta celeste com as estrelas Acrux e Mimosa, representando minha formação e meus interesses.">
-</picture>
-
-## Tecnologias e ferramentas
+Sou movido pela curiosidade de entender como as coisas funcionam e como poderiam funcionar melhor. Gosto de explorar possibilidades, aprender fazendo e transformar conhecimento em soluções com propósito.
 
 <div align="center">
 
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/tecnologias-mobile.svg">
+  <img src="assets/mission/tecnologias.svg" width="100%" alt="Tecnologias e ferramentas">
+</picture>
+
+<br/>
+
 <img src="assets/ferramentas.svg" width="329" alt="TypeScript, React, Python, FastAPI, PostgreSQL e Docker">
+
+<br/><br/>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/stack-mobile.svg">
+  <img src="assets/mission/stack.svg" width="100%" alt="Python, JavaScript, TypeScript, HTML, CSS, React, FastAPI, SQLite, PostgreSQL, Linux, Git, GitHub, Docker, pytest, Playwright, Vitest, Codex, Claude Code.">
+</picture>
+
+<br/><br/>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/trajetoria-cabecalho-mobile.svg">
+  <img src="assets/mission/trajetoria-cabecalho.svg" width="100%" alt="Trajetória">
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/trajetoria-mobile.svg">
+  <img src="assets/mission/trajetoria.svg" width="100%" alt="1º lugar regional no NASA Space Apps Challenge 2026 e indicação à etapa global com a equipe Astro Boys. Participação em pesquisa aplicada sobre sistemas operacionais voltados à bioinformática.">
+</picture>
 
 </div>
 
-| Área | Tecnologias |
-| --- | --- |
-| **Linguagens** | Python · JavaScript · TypeScript |
-| **Desenvolvimento web** | HTML · CSS · React · FastAPI |
-| **Persistência** | SQLite · PostgreSQL |
-| **Versionamento e ambiente** | Git · GitHub · Linux · Docker |
-| **Qualidade de software** | pytest · Playwright · Vitest |
-| **Desenvolvimento assistido por IA** | Codex · Claude Code |
+A convite de um professor, também participo de uma iniciativa de pesquisa que investiga a interseção entre sistemas operacionais e bioinformática.
 
-## Trajetória
+<div align="center">
 
-- 🏆 **NASA Space Apps Challenge 2026** — 1º lugar regional e indicação à etapa global com a equipe Astro Boys.
-- 🎓 **UniAteneu** — graduação em Análise e Desenvolvimento de Sistemas.
-- 🔬 **Pesquisa aplicada** — estudos e colaboração na interseção entre computação e ciência.
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/atividade-mobile.svg">
+  <img src="assets/mission/atividade.svg" width="100%" alt="Atividade no GitHub">
+</picture>
 
-## Atividade no GitHub
+<br/>
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/atlas/telemetria.png">
   <img width="100%" src="assets/atlas/telemetria.gif" alt="Calendário tridimensional das contribuições dos últimos doze meses, atualizado diariamente.">
 </picture>
 
-<div align="center">
+[Ver atividade no GitHub](https://github.com/Gabriel-S-Justino?tab=overview#js-contribution-activity)
 
-[Acompanhar minha atividade no GitHub](https://github.com/Gabriel-S-Justino?tab=overview#js-contribution-activity)
+<br/>
 
----
-
-*Aberto a novas oportunidades no universo da tecnologia e da inovação.*
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/mission/footer-mobile.svg">
+  <img src="assets/mission/footer.svg" width="100%" alt="Aberto a novas oportunidades no universo da tecnologia e da inovação.">
+</picture>
 
 </div>
 
-<sub>Terra da capa · NASA Earth Observatory, Blue Marble. Ícones das tecnologias · Skill Icons.</sub>
+<sub>Ícones de tecnologias: Skill Icons. Identidade visual original inspirada na astronomia.</sub>

@@ -3,7 +3,7 @@ import json
 import math
 import random
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -27,6 +27,24 @@ def month_label(day):
     return f"{MONTHS[day.month - 1]} {day.year}"
 
 
+def contribution_summary(days):
+    """Métricas calculadas exclusivamente a partir do calendário consultado."""
+    ordered = sorted(days, key=lambda day: day["date"])
+    active = sum(day["contributionCount"] > 0 for day in ordered)
+    peak = max(day["contributionCount"] for day in ordered)
+    longest = running = 0
+    previous = None
+    for day in ordered:
+        current = date.fromisoformat(day["date"])
+        if day["contributionCount"] > 0:
+            running = running + 1 if previous and current == previous + timedelta(days=1) else 1
+            longest = max(longest, running)
+        else:
+            running = 0
+        previous = current
+    return active, longest, peak
+
+
 def render(calendar):
     weeks = calendar["weeks"]
     days = [day for week in weeks for day in week["contributionDays"]]
@@ -36,11 +54,11 @@ def render(calendar):
 
     first = date.fromisoformat(days[0]["date"])
     last = date.fromisoformat(days[-1]["date"])
-    image = Image.new("RGB", (1000, 238), "#081027")
+    image = Image.new("RGB", (1000, 333), "#081027")
     draw = ImageDraw.Draw(image)
     rng = random.Random(42)
     for _ in range(183):
-        draw.point((rng.randrange(1000), rng.randrange(238)), fill="#456489")
+        draw.point((rng.randrange(1000), rng.randrange(333)), fill="#456489")
     star(draw, 28, 27, 8, "#347aff")
     label(draw, (48, 20), "TELEMETRIA", 14, "#9ad6ff")
     label(draw, (810, 20), "ATIVIDADE NO GITHUB", 14, "#aac2df")
@@ -62,6 +80,20 @@ def render(calendar):
                 draw.polygon([(x-6, top+5), (x+5, top+6), (x+5, y+6), (x-6, y+5)], fill="#1749b0")
                 draw.polygon([(x+5, top+6), (x+11, top+1), (x+11, y+1), (x+5, y+6)], fill="#296ce9")
             draw.polygon([(x, top), (x+11, top+1), (x+5, top+6), (x-6, top+5)], fill=color)
+
+    # As métricas complementam o volume total sem serviços externos.
+    active, longest, peak = contribution_summary(days)
+    metrics = [
+        ("DIAS ATIVOS", str(active)),
+        ("MAIOR SEQUÊNCIA", f"{longest} dias"),
+        ("RECORDE DIÁRIO", str(peak)),
+    ]
+    for i, (title, value) in enumerate(metrics):
+        x = 24 + 322 * i
+        draw.rounded_rectangle((x, 239, x + 308, 312), radius=10,
+                               fill="#0d1b35", outline="#294366", width=1)
+        label(draw, (x + 15, 251), title, 13, "#9ad6ff")
+        label(draw, (x + 15, 269), value, 28, "#f1f6ff", "DejaVuSansCondensed-Bold")
 
     frames = []
     for index in range(54):
