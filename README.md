@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/flight/hero-mobile.svg">
-  <img src="assets/flight/hero.svg" width="100%" alt="Gabriel Justino — desenvolvimento de software, inteligência artificial, ciência e pesquisa aplicada.">
+  <img src="assets/flight/hero.svg" width="100%" alt="Gabriel Justino — Desenvolvimento de software, Inteligência Artificial, Ciência e Pesquisas aplicadas.">
 </picture>
 
 <a href="https://www.gabrieljustino.com.br/"><img src="assets/mission/link-portfolio.svg" width="136" alt="Portfólio"></a>
