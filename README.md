@@ -7,11 +7,11 @@
 
 <br/>
 
-<a href="https://www.gabrieljustino.com.br/"><img src="assets/atlas/portfolio.png" width="121" alt="Portfólio"></a>
-<a href="https://www.linkedin.com/in/gabriel-justino-dev"><img src="assets/atlas/linkedin.png" width="121" alt="LinkedIn"></a>
-<a href="mailto:gabrieljustino.dev@outlook.com.br"><img src="assets/atlas/email.png" width="121" alt="E-mail"></a>
+<a href="https://www.gabrieljustino.com.br/"><img src="assets/mission/link-portfolio.svg" width="136" alt="Portfólio"></a>
+<a href="https://www.linkedin.com/in/gabriel-justino-dev"><img src="assets/mission/link-linkedin.svg" width="136" alt="LinkedIn"></a>
+<a href="mailto:gabrieljustino.dev@outlook.com.br"><img src="assets/mission/link-email.svg" width="136" alt="E-mail"></a>
 
-<br/><br/>
+<br/>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/mission/identidade-mobile.svg">
@@ -38,16 +38,16 @@ Sou movido pela curiosidade de entender como as coisas funcionam e como poderiam
 
 <br/>
 
-<img src="assets/ferramentas.svg" width="329" alt="TypeScript, React, Python, FastAPI, PostgreSQL e Docker">
+<img src="assets/mission/ferramentas-animadas.svg" width="405" alt="TypeScript, React, Python, FastAPI, PostgreSQL e Docker">
 
-<br/><br/>
+<br/>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/mission/stack-mobile.svg">
   <img src="assets/mission/stack.svg" width="100%" alt="Python, JavaScript, TypeScript, HTML, CSS, React, FastAPI, SQLite, PostgreSQL, Linux, Git, GitHub, Docker, pytest, Playwright, Vitest, Codex, Claude Code.">
 </picture>
 
-<br/><br/>
+<br/>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/mission/trajetoria-cabecalho-mobile.svg">

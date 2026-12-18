@@ -67,6 +67,7 @@ def render(calendar):
     label(draw, (30, 151), "contribuições", 20, "#9ad6ff", "DejaVuSans")
     label(draw, (30, 194), f"{month_label(first)} — {month_label(last)}", 14, "#aac2df")
 
+    active_tops = []
     for week_index, week in enumerate(weeks):
         for day in week["contributionDays"]:
             weekday = day["weekday"]  # A API usa domingo como dia zero.
@@ -77,6 +78,7 @@ def render(calendar):
             color = "#203957"
             if count:
                 color = "#71c8ff" if count > 4 else "#338aff"
+                active_tops.append((x, top))
                 draw.polygon([(x-6, top+5), (x+5, top+6), (x+5, y+6), (x-6, y+5)], fill="#1749b0")
                 draw.polygon([(x+5, top+6), (x+11, top+1), (x+11, y+1), (x+5, y+6)], fill="#296ce9")
             draw.polygon([(x, top), (x+11, top+1), (x+5, top+6), (x-6, top+5)], fill=color)
@@ -95,22 +97,68 @@ def render(calendar):
         label(draw, (x + 15, 251), title, 13, "#9ad6ff")
         label(draw, (x + 15, 269), value, 28, "#f1f6ff", "DejaVuSansCondensed-Bold")
 
+    # Os efeitos iluminam células reais sem modificar alturas ou contagens.
     frames = []
-    for index in range(54):
+    frame_count = 72
+    for index in range(frame_count):
+        phase = index / (frame_count - 1)
         frame = image.copy()
-        draw = ImageDraw.Draw(frame)
-        x = 268 + index * 13
-        for offset in range(20):
-            tail = x - offset * 2
-            if 269 < tail < 944:
-                draw.point((tail, 74 + 12 * math.sin(tail / 124)),
-                           fill=(112 - offset * 4, 205 - offset * 6, 255 - offset * 6))
+        overlay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        effect = ImageDraw.Draw(overlay)
+
+        # Um feixe de telemetria atravessa o gráfico; as colunas próximas
+        # recebem um brilho temporário e mantêm sua altura original.
+        scan_x = 258 + phase * 691
+        envelope = math.sin(math.pi * phase) ** 0.65
+        for bx, top in active_tops:
+            intensity = max(0.0, 1 - abs(bx - scan_x) / 58) * envelope
+            if intensity > 0:
+                opacity = round(180 * intensity)
+                effect.polygon(
+                    [(bx, top), (bx + 11, top + 1), (bx + 5, top + 6), (bx - 6, top + 5)],
+                    fill=(172, 231, 255, opacity),
+                )
+                effect.line((bx - 6, top + 5, bx + 5, top + 6),
+                            fill=(215, 248, 255, opacity), width=1)
+
+        # Trajetória orbital e trilha luminosa suavizada.
+        x = scan_x
+        for i in range(36):
+            tail = x - i * 2.7
+            if 263 < tail < 946:
+                y = 74 + 14 * math.sin(tail / 109)
+                alpha = round(195 * (1 - i / 36) ** 1.8 * envelope)
+                effect.ellipse((tail - 1, y - 1, tail + 1, y + 1),
+                               fill=(110, 205, 255, alpha))
         if 269 < x < 944:
-            star(draw, x, 74 + 12 * math.sin(x / 124), 3, "#f1f6ff")
+            y = 74 + 14 * math.sin(x / 109)
+            opacity = round(132 * envelope)
+            effect.ellipse((x-9, y-9, x+9, y+9), outline=(107, 201, 255, opacity), width=1)
+            star(effect, x, y, 4, (230, 248, 255, round(255 * envelope)))
+
+        # A iluminação decorativa percorre os cartões de métricas,
+        # mantendo os valores/cores dos próprios números inalterados.
+        for card in range(3):
+            left = 24 + 322 * card
+            progress = (phase * 2 - card / 3) % 1
+            sweep_x = left + 18 + progress * 272
+            for j in range(30):
+                px = sweep_x - j * 2
+                if left + 9 < px < left + 299:
+                    alpha = round(115 * (1 - j / 30) * envelope)
+                    effect.point((px, 311), fill=(99, 195, 255, alpha))
+
+        # Pequenos sinais estelares fixos, com brilho alternado.
+        for i, (sx, sy) in enumerate(((260, 61), (584, 58), (936, 63), (710, 217))):
+            intensity = (0.5 + 0.5 * math.sin(phase * 2 * math.pi + i * 1.7))
+            opacity = round(110 * intensity * envelope)
+            effect.ellipse((sx-1, sy-1, sx+1, sy+1), fill=(145, 221, 255, opacity))
+
+        frame = Image.alpha_composite(frame.convert("RGBA"), overlay).convert("RGB")
         frames.append(frame)
     image.save(OUTPUT / "telemetria.png", optimize=True)
     frames[0].save(OUTPUT / "telemetria.gif", save_all=True, append_images=frames[1:],
-                   duration=105, loop=0, optimize=True)
+                   duration=85, loop=0, optimize=True)
     print(f"{total} contribuições até {last.isoformat()}")
 
 
